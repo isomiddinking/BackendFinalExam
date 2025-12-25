@@ -1,0 +1,16 @@
+  Cart.associate = (models) => {
+    customer orqali custojmerga ulanish
+    Cart.belongsTo(models.Customer, {
+      foreignKey: "customer_id",
+      as: "customer",
+    });
+
+    cart_id orqali bog'lanishni qabul qilish 
+    Cart.hasMany(models.Bookings, {
+      foreignKey: "cart_id",
+      as: "cart_booking",
+    });
+  };
+
+incklude get By id ga 
+include: [{model: Carts, as: 'cart'}, {model: PaymentMethods, as: "payment"}, {model: DeliveryMethods, as: "delivery"}]
